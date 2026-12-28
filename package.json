@@ -1,0 +1,78 @@
+{
+  "name": "nimer-render",
+  "version": "0.1.0",
+  "description": "WebGPU and WebGL2 2D/3D architectural CAD renderer with section cuts, solar shadows, sketchy styles, Stage-2 Three.js bridge, and multi-window sync",
+  "license": "Apache-2.0",
+  "author": "Nimer Contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/roeehrl/nimer-render.git"
+  },
+  "homepage": "https://github.com/roeehrl/nimer-render#readme",
+  "bugs": {
+    "url": "https://github.com/roeehrl/nimer-render/issues"
+  },
+  "keywords": [
+    "cad",
+    "bim",
+    "webgpu",
+    "webgl2",
+    "2d",
+    "3d",
+    "architecture",
+    "section-cut",
+    "solar-shadows",
+    "bcf",
+    "sharedworker"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./three": {
+      "types": "./dist/three.d.ts",
+      "import": "./dist/three.js",
+      "require": "./dist/three.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "ARCHITECTURE.md"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "three": ">=0.160.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/three": "^0.170.0",
+    "@webgpu/types": "^0.1.50",
+    "three": "^0.170.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
